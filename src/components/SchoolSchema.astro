@@ -1,0 +1,79 @@
+---
+import {
+  INSTAGRAM_URL,
+  MAPS_SHARE_URL,
+  OFFICE_PHONE,
+  SCHOOL_NAME,
+  SITE_URL,
+} from "../config";
+
+const schoolId = new URL("/#school", SITE_URL).toString();
+const websiteId = new URL("/#website", SITE_URL).toString();
+const logoUrl = new URL("/favicon.png", SITE_URL).toString();
+const imageUrl = new URL("/og-image.jpg", SITE_URL).toString();
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["School", "EducationalOrganization"],
+      "@id": schoolId,
+      name: SCHOOL_NAME,
+      alternateName: [
+        "Shanthiniketana Public School",
+        "Shantiniketan Public School",
+        "Shanthiniketana Public School",
+        "ಶಾಂತಿನಿಕೇತನ ಪಬ್ಲಿಕ್ ಸ್ಕೂಲ್",
+      ],
+      url: SITE_URL,
+      logo: logoUrl,
+      image: imageUrl,
+      description:
+        "Shanthiniketan Public School provides education from Nursery to Class 10 at Anjuricamp, Gangavathi Taluk, Koppal District, Karnataka, established in 2011-12.",
+      foundingDate: "2011",
+      telephone: `+91-${OFFICE_PHONE}`,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Anjuricamp, Near Sriram Nagar",
+        addressLocality: "Gangavathi",
+        addressRegion: "Karnataka",
+        postalCode: "583282",
+        addressCountry: "IN",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 15.431879,
+        longitude: 76.528907,
+      },
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "09:00",
+        closes: "17:00",
+      },
+      hasMap: MAPS_SHARE_URL,
+      sameAs: INSTAGRAM_URL,
+      inLanguage: ["en", "kn"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      name: SCHOOL_NAME,
+      url: SITE_URL,
+      inLanguage: ["en", "kn"],
+      publisher: {
+        "@id": schoolId,
+      },
+    },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

@@ -1,0 +1,49 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "accent" | "outline";
+  tone?: "default" | "light";
+  target?: string;
+  rel?: string;
+  ariaLabel?: string;
+  class?: string;
+}
+
+const {
+  href,
+  variant = "primary",
+  tone = "default",
+  target,
+  rel,
+  ariaLabel,
+  class: className = "",
+} = Astro.props;
+
+const resolvedRel =
+  rel ?? (target === "_blank" ? "noopener noreferrer" : undefined);
+
+const variantClasses: Record<"primary" | "accent" | "outline", string> = {
+  primary:
+    "bg-primary text-white border border-primary hover:bg-primary-dark",
+  accent:
+    "bg-accent text-primary-dark border border-accent hover:bg-accent-dark",
+  outline:
+    tone === "light"
+      ? "bg-transparent text-white border border-white hover:bg-white/15 focus-visible:outline-accent"
+      : "bg-transparent text-primary border border-primary hover:bg-surface",
+};
+---
+
+<a
+  href={href}
+  target={target}
+  rel={resolvedRel}
+  aria-label={ariaLabel}
+  class:list={[
+    "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark",
+    variantClasses[variant],
+    className,
+  ]}
+>
+  <slot />
+</a>

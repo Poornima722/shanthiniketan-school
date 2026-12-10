@@ -1,0 +1,71 @@
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/noto-sans-kannada/400.css";
+@import "@fontsource/noto-sans-kannada/500.css";
+@import "@fontsource/noto-sans-kannada/600.css";
+@import "@fontsource/noto-sans-kannada/700.css";
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1B5E20;
+  --color-primary-dark: #14471A;
+  --color-accent: #F59E0B;
+  --color-accent-dark: #D97706;
+  --color-ink: #3E2723;
+  --color-muted: #5D4E4A;
+  --color-background: #FFFFFF;
+  --color-surface: #FAFAF5;
+  --color-border: #E5E7D8;
+
+  --font-sans: "Inter", "Noto Sans Kannada", system-ui, -apple-system, sans-serif;
+  --font-heading: "Poppins", "Noto Sans Kannada", system-ui, -apple-system, sans-serif;
+  --font-kannada: "Noto Sans Kannada", "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    color: var(--color-ink);
+    background-color: var(--color-background);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  section[id],
+  [data-scroll-section][id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  html[lang="kn"],
+  html[lang="kn"] body {
+    --font-sans: "Noto Sans Kannada", "Inter", system-ui, sans-serif;
+    --font-heading: "Noto Sans Kannada", "Inter", system-ui, sans-serif;
+    font-family: var(--font-kannada);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-accent-dark);
+    outline-offset: 2px;
+  }
+}

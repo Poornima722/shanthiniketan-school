@@ -1,0 +1,587 @@
+---
+import { Image, getImage } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../Button.astro";
+import Card from "../Card.astro";
+import SectionHeading from "../SectionHeading.astro";
+import AboutPage from "./AboutPage.astro";
+import AcademicsPage from "./AcademicsPage.astro";
+import ContactPage from "./ContactPage.astro";
+import { OFFICE_PHONE, SCHOOL_CLASSES, SCHOOL_INFO } from "../../config";
+import { galleryItems } from "../../data/content";
+import { getLocalePath, t, type Lang } from "../../i18n/utils";
+import { findImage, findImageByName } from "../../utils/images";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const schoolInfo = SCHOOL_INFO[lang];
+
+const heroImage =
+  findImage("campus", "campus") ??
+  findImage("campus", "drone-view") ??
+  findImage("gallery", "drone-view");
+
+const getGalleryCaption = (file: string, fallback: string) =>
+  galleryItems.find((item) => item.file === file)?.caption[lang] ?? fallback;
+
+const fitWidth = (
+  meta: ReturnType<typeof findImageByName>,
+  maxWidth: number
+) => {
+  if (!meta) return undefined;
+  const width = Math.min(maxWidth, meta.width);
+  const height = Math.max(1, Math.round((width / meta.width) * meta.height));
+  return { meta, width, height };
+};
+
+const topperImage = fitWidth(findImageByName("topper"), 600);
+const sslcImage = fitWidth(findImageByName("sslc-results"), 600);
+const prathibhaImage = fitWidth(findImageByName("pratibha-karanji"), 600);
+const activityImage =
+  findImage("gallery", "activity-based-learning") ??
+  findImage("gallery", "activity") ??
+  findImage("gallery", "activities");
+const culturalImage =
+  findImage("gallery", "cultural-celebrations") ??
+  findImage("gallery", "cultural") ??
+  findImage("gallery", "culture");
+
+const featuredHighlights = [
+  {
+    id: "topper",
+    badge: t(lang, "home.highlights.topper.badge"),
+    title: t(lang, "home.highlights.topper.title"),
+    description: t(lang, "home.highlights.topper.description"),
+    image: topperImage,
+    alt: getGalleryCaption("topper", t(lang, "home.highlights.topper.title")),
+    imageSide: "left" as const,
+    imageStyle: "portrait" as const,
+    stats: null,
+  },
+  {
+    id: "sslc",
+    badge: t(lang, "home.highlights.sslc.badge"),
+    title: t(lang, "home.highlights.sslc.title"),
+    description: t(lang, "home.highlights.sslc.description"),
+    image: sslcImage,
+    alt: getGalleryCaption("sslc-results", t(lang, "home.highlights.sslc.title")),
+    imageSide: "right" as const,
+    imageStyle: "poster" as const,
+    stats: [
+      { value: "17", label: t(lang, "home.highlights.sslc.stats.appeared") },
+      { value: "5", label: t(lang, "home.highlights.sslc.stats.distinction") },
+      { value: "10", label: t(lang, "home.highlights.sslc.stats.firstClass") },
+      { value: "2", label: t(lang, "home.highlights.sslc.stats.secondClass") },
+    ],
+  },
+  {
+    id: "prathibha",
+    badge: t(lang, "home.highlights.prathibha.badge"),
+    title: t(lang, "home.highlights.prathibha.title"),
+    description: t(lang, "home.highlights.prathibha.description"),
+    image: prathibhaImage,
+    alt: getGalleryCaption(
+      "pratibha-karanji",
+      t(lang, "home.highlights.prathibha.title")
+    ),
+    imageSide: "left" as const,
+    imageStyle: "poster" as const,
+    stats: null,
+  },
+] as const;
+
+const galleryPreviewFiles = [
+  "drone-view",
+  "sslc-results",
+  "pratibha-karanji",
+  "janmashtami",
+  "dance-1",
+  "assembly-drill",
+  "prize-1",
+  "staffs",
+] as const;
+
+const galleryPreviewItems = (
+  await Promise.all(
+    galleryPreviewFiles.map(async (file) => {
+      const meta = findImageByName(file);
+      if (!meta) return null;
+
+      const entry = galleryItems.find((item) => item.file === file);
+      const caption = entry ? entry.caption[lang] : file;
+
+      const width = Math.min(600, meta.width);
+      const height = Math.max(1, Math.round((width / meta.width) * meta.height));
+      const thumb = await getImage({ src: meta, width, format: "webp" });
+
+      return {
+        file,
+        src: thumb.src,
+        width,
+        height,
+        caption,
+      };
+    })
+  )
+).filter((item) => item !== null);
+
+const admissionsPath = "#admissions";
+const contactPath = "#contact";
+const galleryPath = getLocalePath(lang, "/gallery");
+
+const stats = [
+  {
+    id: "est",
+    value: "2011-12",
+    label: t(lang, "home.stats.established").replace("2011-12", "").trim(),
+  },
+  {
+    id: "students",
+    value: "450",
+    label: t(lang, "home.stats.students").replace("450", "").trim(),
+  },
+  {
+    id: "classes",
+    value: t(lang, "home.stats.classes"),
+    label: "",
+  },
+  {
+    id: "board",
+    value: lang === "kn" ? "ಕರ್ನಾಟಕ" : "Karnataka",
+    label: t(lang, "home.stats.board")
+      .replace(lang === "kn" ? "ಕರ್ನಾಟಕ" : "Karnataka", "")
+      .trim(),
+  },
+] as const;
+
+const admissionDocuments = [
+  t(lang, "home.admissions.d1"),
+  t(lang, "home.admissions.d2"),
+  t(lang, "home.admissions.d3"),
+  t(lang, "home.admissions.d4"),
+  t(lang, "home.admissions.d5"),
+  t(lang, "home.admissions.d6"),
+  t(lang, "home.admissions.d7"),
+];
+
+const highlights = [
+  {
+    title: t(lang, "home.highlights.activity.title"),
+    description: t(lang, "home.highlights.activity.description"),
+    image: activityImage,
+    alt: t(lang, "home.highlights.activity.alt"),
+  },
+  {
+    title: t(lang, "home.highlights.cultural.title"),
+    description: t(lang, "home.highlights.cultural.description"),
+    image: culturalImage,
+    alt: t(lang, "home.highlights.cultural.alt"),
+  },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={t(lang, "home.seo.title")}
+  description={t(lang, "home.seo.description")}
+  path="/"
+>
+  <!-- 1. HERO -->
+  <section id="hero" class="relative overflow-hidden bg-primary-dark text-white">
+    {
+      heroImage && (
+        <Image
+          src={heroImage}
+          alt={t(lang, "home.hero.imageAlt")}
+          loading="eager"
+          fetchpriority="high"
+          decoding="sync"
+          widths={[640, 1024, 1600]}
+          sizes="100vw"
+          class="absolute inset-0 h-full w-full object-cover"
+        />
+      )
+    }
+    <div
+      class="absolute inset-0 bg-primary-dark/55 md:bg-transparent md:bg-gradient-to-r md:from-primary-dark/80 md:via-primary-dark/45 md:to-primary-dark/15"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="relative mx-auto max-w-[1152px] px-4 py-16 sm:px-6 sm:py-24 lg:pb-28">
+      <div class="max-w-2xl">
+        <span
+          class="inline-block rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-primary-dark shadow-sm"
+        >
+          {t(lang, "home.hero.badge")}
+        </span>
+
+        <h1
+          class="mt-5 font-heading text-3xl font-bold leading-tight tracking-tight text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)] sm:text-5xl"
+        >
+          {schoolInfo.name}
+        </h1>
+
+        <p
+          class="mt-4 text-lg font-medium leading-relaxed text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.45)] sm:text-xl"
+        >
+          {schoolInfo.tagline}
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href={admissionsPath} variant="accent">
+            {t(lang, "home.hero.admissionsBtn")}
+          </Button>
+          <Button href={contactPath} variant="outline" tone="light">
+            {t(lang, "home.hero.contactBtn")}
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. STATS STRIP -->
+  <section class="border-b border-[#2E7D32] bg-primary-dark py-8 sm:py-10 lg:pt-0 lg:pb-12">
+    <div class="relative z-10 mx-auto max-w-[1152px] px-4 sm:px-6 lg:-mt-10">
+      <h2 class="sr-only">{t(lang, "home.stats.heading")}</h2>
+      <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {
+          stats.map((stat) => (
+            <div class="flex flex-col items-center justify-center rounded-xl border border-[#43A047]/50 bg-gradient-to-br from-primary/15 to-primary-dark/15 p-4 text-center text-white backdrop-blur-sm sm:p-5">
+              <div class="mb-2.5 text-accent">
+                {stat.id === "est" && (
+                  <svg
+                    class="h-6 w-6"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                    <line x1="16" x2="16" y1="2" y2="6" />
+                    <line x1="8" x2="8" y1="2" y2="6" />
+                    <line x1="3" x2="21" y1="10" y2="10" />
+                  </svg>
+                )}
+                {stat.id === "students" && (
+                  <svg
+                    class="h-6 w-6"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                )}
+                {stat.id === "classes" && (
+                  <svg
+                    class="h-6 w-6"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                  </svg>
+                )}
+                {stat.id === "board" && (
+                  <svg
+                    class="h-6 w-6"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                )}
+              </div>
+              <p
+                class:list={[
+                  "font-heading font-bold leading-snug text-white",
+                  stat.label ? "text-xl sm:text-2xl" : "text-base sm:text-lg",
+                ]}
+              >
+                {stat.value}
+              </p>
+              {stat.label && (
+                <p class="mt-1 text-xs font-medium text-white/90 sm:text-sm">
+                  {stat.label}
+                </p>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ABOUT SECTION -->
+  <AboutPage lang={lang} mode="section" id="about" />
+
+  <!-- 4. ACADEMICS SECTION -->
+  <AcademicsPage lang={lang} mode="section" id="academics" />
+
+  <!-- 5. HIGHLIGHTS -->
+  <section class="border-t border-border bg-surface py-14 sm:py-20">
+    <div class="mx-auto max-w-[1152px] px-4 sm:px-6">
+      <SectionHeading
+        label={t(lang, "home.highlights.label")}
+        title={t(lang, "home.highlights.title")}
+      />
+
+      <div class="mt-10 space-y-6">
+        {
+          featuredHighlights.map((item) => (
+            <div class="overflow-hidden rounded-xl border border-border bg-gradient-to-b from-white to-[#E8F0E4]">
+              <span class="block h-[3px] w-full bg-accent" aria-hidden="true" />
+              <div class="grid grid-cols-1 md:grid-cols-5 md:items-center">
+                {item.image && (
+                  <div
+                    class:list={[
+                      "p-4 pb-0 md:col-span-2 md:p-6",
+                      item.imageSide === "right"
+                        ? "md:order-2 md:pl-0"
+                        : "md:order-1 md:pr-0",
+                    ]}
+                  >
+                    {item.imageStyle === "poster" ? (
+                      <div class="flex items-center justify-center rounded-xl bg-[#E8F0E4] p-3 sm:p-4">
+                        <Image
+                          src={item.image.meta}
+                          alt={item.alt}
+                          width={item.image.width}
+                          height={item.image.height}
+                          loading="lazy"
+                          decoding="async"
+                          class="h-auto max-h-80 w-full rounded-lg object-contain md:max-h-[420px]"
+                        />
+                      </div>
+                    ) : (
+                      <Image
+                        src={item.image.meta}
+                        alt={item.alt}
+                        width={item.image.width}
+                        height={item.image.height}
+                        loading="lazy"
+                        decoding="async"
+                        class="aspect-[4/5] max-h-80 w-full rounded-xl object-cover object-top md:max-h-96"
+                      />
+                    )}
+                  </div>
+                )}
+
+                <div
+                  class:list={[
+                    "p-6 sm:p-8",
+                    item.image
+                      ? item.imageSide === "right"
+                        ? "md:order-1 md:col-span-3"
+                        : "md:order-2 md:col-span-3"
+                      : "md:col-span-5",
+                  ]}
+                >
+                  <span class="inline-block rounded-full bg-accent px-3.5 py-1 text-xs font-semibold text-primary-dark sm:text-sm">
+                    {item.badge}
+                  </span>
+                  <h3 class="mt-4 font-heading text-xl font-bold text-ink sm:text-2xl">
+                    {item.title}
+                  </h3>
+                  <p class="mt-3 text-base leading-relaxed text-ink">
+                    {item.description}
+                  </p>
+                  {item.stats && (
+                    <div class="mt-5 grid grid-cols-2 gap-2.5 md:grid-cols-4">
+                      {item.stats.map((stat) => (
+                        <div class="rounded-xl border border-border bg-background px-3 py-2.5 text-center">
+                          <p class="font-heading text-xl font-bold leading-tight text-primary sm:text-2xl">
+                            {stat.value}
+                          </p>
+                          <p class="mt-0.5 text-xs font-medium text-muted sm:text-sm">
+                            {stat.label}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {
+          highlights.map((item) => (
+            <Card padding="p-0" class="overflow-hidden">
+              {item.image && (
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  width={640}
+                  height={400}
+                  loading="lazy"
+                  class="h-52 w-full border-b border-border object-cover"
+                />
+              )}
+              <div class="p-6">
+                <h3 class="font-heading text-lg font-bold text-ink">
+                  {item.title}
+                </h3>
+                <p class="mt-2 text-base leading-relaxed text-muted">
+                  {item.description}
+                </p>
+              </div>
+            </Card>
+          ))
+        }
+      </div>
+
+      <div class="mt-8">
+        <Button href={galleryPath} variant="primary">
+          {t(lang, "home.highlights.viewGallery")}
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. GALLERY PREVIEW -->
+  <section id="gallery" class="border-t border-border bg-background py-14 sm:py-20">
+    <div class="mx-auto max-w-[1152px] px-4 sm:px-6">
+      <SectionHeading
+        as="h2"
+        title={t(lang, "gallery.banner.title")}
+        subtitle={t(lang, "gallery.banner.intro")}
+      />
+
+      {
+        galleryPreviewItems.length > 0 && (
+          <div class="mt-10 columns-2 gap-3 sm:gap-4 md:columns-3 lg:columns-4">
+            {galleryPreviewItems.map((item) => (
+              <figure class="mb-3 break-inside-avoid overflow-hidden rounded-xl border border-border bg-background sm:mb-4">
+                <img
+                  src={item.src}
+                  alt={item.caption}
+                  width={item.width}
+                  height={item.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="block h-auto w-full"
+                />
+                <figcaption class="border-t border-border px-3 py-2.5 text-xs font-medium leading-snug text-ink sm:text-sm">
+                  {item.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )
+      }
+
+      <div class="mt-8 text-center">
+        <Button href={galleryPath} variant="primary">
+          {t(lang, "home.galleryPreview.viewMore")}
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ADMISSIONS SECTION -->
+  <section
+    id="admissions"
+    class="scroll-mt-20 bg-gradient-to-br from-primary to-primary-dark py-14 text-white sm:py-16"
+  >
+    <div class="mx-auto max-w-[1152px] px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-heading text-2xl font-bold leading-snug text-white sm:text-3xl">
+          {t(lang, "home.admissions.title")}
+        </h2>
+        <p class="mt-2 font-heading text-lg font-semibold text-accent">
+          {lang === "en" ? SCHOOL_CLASSES : t(lang, "home.admissions.classes")}
+        </p>
+        <p class="mt-3 text-base leading-relaxed text-white/95">
+          {t(lang, "home.admissions.detailsPrompt")}
+        </p>
+
+        <div class="mt-4 flex flex-col gap-2 text-base text-white/90 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
+          <p>
+            <span class="font-semibold text-white">
+              {t(lang, "home.admissions.timingsLabel")}:
+            </span>{" "}
+            {schoolInfo.timings}
+          </p>
+          <p>
+            <span class="font-semibold text-white">
+              {t(lang, "home.admissions.phoneLabel")}:
+            </span>{" "}
+            <a
+              href={`tel:${OFFICE_PHONE}`}
+              class="inline-flex min-h-[44px] items-center rounded-xl px-1 font-semibold text-accent underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {OFFICE_PHONE}
+            </a>
+          </p>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <Button href={`tel:${OFFICE_PHONE}`} variant="accent">
+            {t(lang, "home.admissions.callBtn")}
+          </Button>
+          <Button href={contactPath} variant="outline" tone="light">
+            {t(lang, "home.admissions.contactBtn")}
+          </Button>
+        </div>
+
+        <details class="group mt-8 max-w-2xl">
+          <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 rounded-xl border border-white/25 bg-primary-dark/60 px-5 py-3 font-heading text-base font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+            <span>{t(lang, "home.admissions.docsSummary")}</span>
+            <svg
+              class="h-5 w-5 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </summary>
+
+          <div class="mt-3 rounded-xl border border-border bg-background p-6 text-ink">
+            <ol class="list-decimal space-y-2 pl-5 text-base leading-relaxed text-ink">
+              {admissionDocuments.map((doc) => <li>{doc}</li>)}
+            </ol>
+            <p class="mt-4 border-t border-border pt-4 text-sm leading-relaxed text-muted">
+              {t(lang, "home.admissions.docsNote")}
+            </p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT SECTION -->
+  <ContactPage lang={lang} mode="section" id="contact" />
+</BaseLayout>

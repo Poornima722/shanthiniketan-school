@@ -1,0 +1,341 @@
+---
+import { Image } from "astro:assets";
+import logoImg from "../assets/images/logo/logo.png";
+import { SCHOOL_INFO } from "../config";
+import { getLocalePath, t, type Lang } from "../i18n/utils";
+import LangToggle from "./LangToggle.astro";
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+
+const { lang, path } = Astro.props;
+
+const navItems = [
+  { key: "nav.home", routePath: "/", hrefPath: "/", sectionId: "hero" },
+  {
+    key: "nav.about",
+    routePath: "/about",
+    hrefPath: "/#about",
+    sectionId: "about",
+  },
+  {
+    key: "nav.academics",
+    routePath: "/academics",
+    hrefPath: "/#academics",
+    sectionId: "academics",
+  },
+  {
+    key: "nav.gallery",
+    routePath: "/gallery",
+    hrefPath: "/#gallery",
+    sectionId: "gallery",
+  },
+  {
+    key: "nav.contact",
+    routePath: "/contact",
+    hrefPath: "/#contact",
+    sectionId: "contact",
+  },
+] as const;
+
+const homeHref = getLocalePath(lang, "/");
+const normalizedPath = path === "/404" ? "" : path;
+const isHome = normalizedPath === "/";
+const schoolInfo = SCHOOL_INFO[lang];
+---
+
+<header
+  id="site-header"
+  data-is-home={isHome ? "true" : "false"}
+  class="sticky top-0 z-40 border-b border-border bg-background"
+>
+  <div
+    class="mx-auto flex max-w-[1152px] items-center justify-between gap-4 px-4 py-2 sm:px-6"
+  >
+    <a
+      href={homeHref}
+      class="inline-flex min-h-[44px] items-center gap-3 rounded-xl py-1 pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark"
+    >
+      <Image
+        src={logoImg}
+        width={44}
+        height={44}
+        alt={t(lang, "common.logoAlt")}
+        class="h-11 w-11 shrink-0 object-contain"
+      />
+      <span class="flex flex-col">
+        <span
+          class="font-heading text-base font-bold leading-tight text-primary sm:text-lg"
+        >
+          {schoolInfo.name}
+        </span>
+        <span class="hidden text-xs font-medium text-muted sm:block">
+          {schoolInfo.tagline}
+        </span>
+      </span>
+    </a>
+
+    <nav
+      aria-label={t(lang, "common.mainNavAria")}
+      class="hidden items-center gap-1 md:flex"
+    >
+      {
+        navItems.map((item) => {
+          const isActive = isHome
+            ? item.sectionId === "hero"
+            : item.routePath === normalizedPath;
+          const ariaCurrent = isActive
+            ? isHome
+              ? "true"
+              : "page"
+            : undefined;
+          return (
+            <a
+              href={getLocalePath(lang, item.hrefPath)}
+              data-nav-section={item.sectionId}
+              aria-current={ariaCurrent}
+              class:list={[
+                "inline-flex min-h-[44px] items-center rounded-xl px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark lg:text-base",
+                isActive
+                  ? "bg-surface font-semibold text-primary"
+                  : "font-medium text-ink hover:bg-surface hover:text-primary",
+              ]}
+            >
+              {t(lang, item.key)}
+            </a>
+          );
+        })
+      }
+      <LangToggle lang={lang} path={path} class="ml-2" />
+    </nav>
+
+    <div class="flex items-center gap-2 md:hidden">
+      <LangToggle lang={lang} path={path} />
+      <button
+        id="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={t(lang, "common.openMenu")}
+        data-open-label={t(lang, "common.openMenu")}
+        data-close-label={t(lang, "common.closeMenu")}
+        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-border bg-background text-ink transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark"
+      >
+        <svg
+          data-icon-open
+          class="h-6 w-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg
+          data-icon-close
+          class="hidden h-6 w-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    hidden
+    class="border-t border-border bg-background md:hidden"
+  >
+    <nav
+      aria-label={t(lang, "common.mobileNavAria")}
+      class="mx-auto flex max-w-[1152px] flex-col gap-1 px-4 py-3 sm:px-6"
+    >
+      {
+        navItems.map((item) => {
+          const isActive = isHome
+            ? item.sectionId === "hero"
+            : item.routePath === normalizedPath;
+          const ariaCurrent = isActive
+            ? isHome
+              ? "true"
+              : "page"
+            : undefined;
+          return (
+            <a
+              href={getLocalePath(lang, item.hrefPath)}
+              data-nav-section={item.sectionId}
+              aria-current={ariaCurrent}
+              class:list={[
+                "flex min-h-[44px] w-full items-center rounded-xl px-4 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark",
+                isActive
+                  ? "bg-surface font-semibold text-primary"
+                  : "font-medium text-ink hover:bg-surface hover:text-primary",
+              ]}
+            >
+              {t(lang, item.key)}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById("site-header");
+  const toggleBtn = document.getElementById("nav-toggle");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  if (toggleBtn && mobileMenu) {
+    const openIcon = toggleBtn.querySelector("[data-icon-open]");
+    const closeIcon = toggleBtn.querySelector("[data-icon-close]");
+    const openLabel = toggleBtn.getAttribute("data-open-label") || "";
+    const closeLabel = toggleBtn.getAttribute("data-close-label") || "";
+
+    const setMenuOpen = (isOpen: boolean) => {
+      toggleBtn.setAttribute("aria-expanded", String(isOpen));
+      toggleBtn.setAttribute("aria-label", isOpen ? closeLabel : openLabel);
+      mobileMenu.hidden = !isOpen;
+      openIcon?.classList.toggle("hidden", isOpen);
+      closeIcon?.classList.toggle("hidden", !isOpen);
+    };
+
+    toggleBtn.addEventListener("click", () => {
+      const currentlyOpen = toggleBtn.getAttribute("aria-expanded") === "true";
+      setMenuOpen(!currentlyOpen);
+    });
+
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        setMenuOpen(false);
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        toggleBtn.getAttribute("aria-expanded") === "true"
+      ) {
+        setMenuOpen(false);
+        toggleBtn.focus();
+      }
+    });
+  }
+
+  if (header?.getAttribute("data-is-home") === "true") {
+    const sectionOrder = ["hero", "about", "academics", "gallery", "contact"];
+    const sections = sectionOrder
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    const navLinks = Array.from(
+      header.querySelectorAll<HTMLAnchorElement>("[data-nav-section]")
+    );
+
+    const activeClasses = ["bg-surface", "font-semibold", "text-primary"];
+    const inactiveClasses = [
+      "font-medium",
+      "text-ink",
+      "hover:bg-surface",
+      "hover:text-primary",
+    ];
+
+    let currentActive = "hero";
+
+    const applyActiveSection = (sectionId: string) => {
+      if (sectionId === currentActive) return;
+      currentActive = sectionId;
+
+      navLinks.forEach((link) => {
+        const isMatch = link.dataset.navSection === sectionId;
+        if (isMatch) {
+          link.setAttribute("aria-current", "true");
+          link.classList.remove(...inactiveClasses);
+          link.classList.add(...activeClasses);
+        } else {
+          link.removeAttribute("aria-current");
+          link.classList.remove(...activeClasses);
+          link.classList.add(...inactiveClasses);
+        }
+      });
+    };
+
+    const resolveActiveFromPosition = (visibleSet: Set<string>) => {
+      if (window.scrollY < 80) {
+        return "hero";
+      }
+
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40
+      ) {
+        return "contact";
+      }
+
+      for (let i = sectionOrder.length - 1; i >= 0; i--) {
+        if (visibleSet.has(sectionOrder[i])) {
+          return sectionOrder[i];
+        }
+      }
+
+      let fallback = "hero";
+      for (const el of sections) {
+        if (el.getBoundingClientRect().top <= 160) {
+          fallback = el.id;
+        }
+      }
+      return fallback;
+    };
+
+    if (sections.length > 0 && "IntersectionObserver" in window) {
+      const visible = new Set<string>();
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              visible.add(entry.target.id);
+            } else {
+              visible.delete(entry.target.id);
+            }
+          });
+          applyActiveSection(resolveActiveFromPosition(visible));
+        },
+        {
+          rootMargin: "-96px 0px -55% 0px",
+          threshold: 0,
+        }
+      );
+
+      sections.forEach((section) => observer.observe(section));
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (window.scrollY < 80) {
+            applyActiveSection("hero");
+          } else if (
+            window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 40
+          ) {
+            applyActiveSection("contact");
+          }
+        },
+        { passive: true }
+      );
+    }
+  }
+</script>

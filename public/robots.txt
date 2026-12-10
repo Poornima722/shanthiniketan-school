@@ -1,0 +1,5 @@
+# Update this Sitemap URL together with SITE_URL in src/config.ts when the real domain is known.
+User-agent: *
+Allow: /
+
+Sitemap: https://shanthiniketan-school.vercel.app/sitemap-index.xml

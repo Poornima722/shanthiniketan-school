@@ -1,0 +1,708 @@
+---
+import { Image } from "astro:assets";
+import Button from "../Button.astro";
+import Card from "../Card.astro";
+import PageShell from "../PageShell.astro";
+import SectionHeading from "../SectionHeading.astro";
+import { OFFICE_PHONE, SCHOOL_CLASSES, SCHOOL_INFO } from "../../config";
+import { getLocalePath, t, type Lang } from "../../i18n/utils";
+import { findImage } from "../../utils/images";
+
+interface Props {
+  lang: Lang;
+  mode?: "page" | "section";
+  id?: string;
+}
+
+const { lang, mode = "page", id } = Astro.props;
+const isSection = mode === "section";
+const SubHeadingTag = isSection ? "h3" : "h2";
+const CardHeadingTag = isSection ? "h4" : "h3";
+const LabelHeadingTag = isSection ? "p" : "h4";
+const schoolInfo = SCHOOL_INFO[lang];
+
+const classroomImage = findImage("facilities", "classroom");
+const playgroundImage = findImage("facilities", "playground");
+
+const homePath = getLocalePath(lang, "/");
+const admissionsPath = `${homePath}#admissions`;
+
+const timingParts = schoolInfo.timings.split(",").map((part) => part.trim());
+const timingsDays = timingParts[0] ?? schoolInfo.timings;
+const timingsHours = timingParts[1] ?? "";
+const classesValue =
+  lang === "en" ? SCHOOL_CLASSES : t(lang, "academics.timings.classesValue");
+
+const prePrimaryFocusAreas = [
+  t(lang, "academics.programmes.prePrimary.f1"),
+  t(lang, "academics.programmes.prePrimary.f2"),
+  t(lang, "academics.programmes.prePrimary.f3"),
+  t(lang, "academics.programmes.prePrimary.f4"),
+  t(lang, "academics.programmes.prePrimary.f5"),
+  t(lang, "academics.programmes.prePrimary.f6"),
+  t(lang, "academics.programmes.prePrimary.f7"),
+  t(lang, "academics.programmes.prePrimary.f8"),
+  t(lang, "academics.programmes.prePrimary.f9"),
+];
+
+const primarySubjects = [
+  t(lang, "academics.programmes.primary.s1"),
+  t(lang, "academics.programmes.primary.s2"),
+  t(lang, "academics.programmes.primary.s3"),
+  t(lang, "academics.programmes.primary.s4"),
+  t(lang, "academics.programmes.primary.s5"),
+  t(lang, "academics.programmes.primary.s6"),
+  t(lang, "academics.programmes.primary.s7"),
+  t(lang, "academics.programmes.primary.s8"),
+  t(lang, "academics.programmes.primary.s9"),
+  t(lang, "academics.programmes.primary.s10"),
+];
+
+const primarySpecialFocus = [
+  t(lang, "academics.programmes.primary.sf1"),
+  t(lang, "academics.programmes.primary.sf2"),
+  t(lang, "academics.programmes.primary.sf3"),
+  t(lang, "academics.programmes.primary.sf4"),
+  t(lang, "academics.programmes.primary.sf5"),
+  t(lang, "academics.programmes.primary.sf6"),
+];
+
+const secondarySubjects = [
+  t(lang, "academics.programmes.secondary.s1"),
+  t(lang, "academics.programmes.secondary.s2"),
+  t(lang, "academics.programmes.secondary.s3"),
+  t(lang, "academics.programmes.secondary.s4"),
+  t(lang, "academics.programmes.secondary.s5"),
+  t(lang, "academics.programmes.secondary.s6"),
+  t(lang, "academics.programmes.secondary.s7"),
+  t(lang, "academics.programmes.secondary.s8"),
+  t(lang, "academics.programmes.secondary.s9"),
+];
+
+const secondarySpecialFocus = [
+  t(lang, "academics.programmes.secondary.sf1"),
+  t(lang, "academics.programmes.secondary.sf2"),
+  t(lang, "academics.programmes.secondary.sf3"),
+  t(lang, "academics.programmes.secondary.sf4"),
+  t(lang, "academics.programmes.secondary.sf5"),
+  t(lang, "academics.programmes.secondary.sf6"),
+  t(lang, "academics.programmes.secondary.sf7"),
+];
+
+const featuredFacilities = [
+  {
+    key: "classrooms",
+    title: t(lang, "academics.facilities.classrooms.title"),
+    description: t(lang, "academics.facilities.classrooms.description"),
+    image: classroomImage,
+    alt: t(lang, "academics.facilities.classrooms.alt"),
+  },
+  {
+    key: "playground",
+    title: t(lang, "academics.facilities.playground.title"),
+    description: t(lang, "academics.facilities.playground.description"),
+    image: playgroundImage,
+    alt: t(lang, "academics.facilities.playground.alt"),
+  },
+] as const;
+
+const compactFacilities = [
+  {
+    key: "computerLab",
+    title: t(lang, "academics.facilities.computerLab.title"),
+    description: t(lang, "academics.facilities.computerLab.description"),
+  },
+  {
+    key: "readingResources",
+    title: t(lang, "academics.facilities.readingResources.title"),
+    description: t(lang, "academics.facilities.readingResources.description"),
+  },
+  {
+    key: "transport",
+    title: t(lang, "academics.facilities.transport.title"),
+    description: t(lang, "academics.facilities.transport.description"),
+  },
+  {
+    key: "drinkingWater",
+    title: t(lang, "academics.facilities.drinkingWater.title"),
+    description: t(lang, "academics.facilities.drinkingWater.description"),
+  },
+  {
+    key: "toilets",
+    title: t(lang, "academics.facilities.toilets.title"),
+    description: t(lang, "academics.facilities.toilets.description"),
+  },
+  {
+    key: "cctv",
+    title: t(lang, "academics.facilities.cctv.title"),
+    description: t(lang, "academics.facilities.cctv.description"),
+  },
+  {
+    key: "activityLearning",
+    title: t(lang, "academics.facilities.activityLearning.title"),
+    description: t(lang, "academics.facilities.activityLearning.description"),
+  },
+  {
+    key: "teachingStaff",
+    title: t(lang, "academics.facilities.teachingStaff.title"),
+    description: t(lang, "academics.facilities.teachingStaff.description"),
+  },
+] as const;
+
+const transportAreas = [
+  t(lang, "academics.transport.a1"),
+  t(lang, "academics.transport.a2"),
+  t(lang, "academics.transport.a3"),
+  t(lang, "academics.transport.a4"),
+  t(lang, "academics.transport.a5"),
+  t(lang, "academics.transport.a6"),
+  t(lang, "academics.transport.a7"),
+  t(lang, "academics.transport.a8"),
+];
+---
+
+<PageShell
+  mode={mode}
+  lang={lang}
+  title={t(lang, "academics.seo.title")}
+  description={t(lang, "academics.seo.description")}
+  path="/academics"
+  id={id}
+>
+  {
+    mode === "page" && (
+      <section class="bg-gradient-to-br from-primary-dark via-primary to-primary-dark text-white">
+        <div class="mx-auto max-w-[1152px] px-4 py-12 sm:px-6 sm:py-16">
+          <nav
+            aria-label={t(lang, "academics.banner.breadcrumbAria")}
+            class="mb-3 flex flex-wrap items-center gap-2 text-sm text-white/90"
+          >
+            <a
+              href={homePath}
+              class="inline-flex min-h-[44px] items-center rounded-lg px-1 font-medium text-white underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {t(lang, "academics.banner.breadcrumbHome")}
+            </a>
+            <span aria-hidden="true" class="text-white/70">/</span>
+            <span aria-current="page" class="font-semibold text-accent">
+              {t(lang, "academics.banner.breadcrumbCurrent")}
+            </span>
+          </nav>
+
+          <h1
+            class="font-heading text-3xl font-bold tracking-tight text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.35)] sm:text-4xl"
+          >
+            {t(lang, "academics.banner.title")}
+          </h1>
+
+          <p class="mt-4 max-w-3xl text-base leading-relaxed text-white/95 sm:text-lg">
+            {t(lang, "academics.banner.intro")}
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- 2. THREE LEVELS -->
+  <section class="bg-background py-14 sm:py-20">
+    <div class="mx-auto max-w-[1152px] px-4 sm:px-6">
+      {
+        isSection && (
+          <SectionHeading
+            as="h2"
+            title={t(lang, "academics.banner.title")}
+            subtitle={t(lang, "academics.banner.intro")}
+            class="mb-10"
+          />
+        )
+      }
+      <SectionHeading
+        as={SubHeadingTag}
+        title={t(lang, "academics.programmes.title")}
+      />
+
+      <div class="mt-10 space-y-8">
+        <!-- Pre-Primary -->
+        <div
+          class="overflow-hidden rounded-xl border border-border bg-gradient-to-b from-white to-[#E8F0E4]"
+        >
+          <span class="block h-[3px] w-full bg-accent" aria-hidden="true" />
+          <div class="p-6 sm:p-8">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+              <div
+                class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-white"
+              >
+                <svg
+                  class="h-6 w-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2" />
+                  <path d="M12 20v2" />
+                  <path d="m4.93 4.93 1.41 1.41" />
+                  <path d="m17.66 17.66 1.41 1.41" />
+                  <path d="M2 12h2" />
+                  <path d="M20 12h2" />
+                  <path d="m6.34 17.66-1.41 1.41" />
+                  <path d="m19.07 4.93-1.41 1.41" />
+                </svg>
+              </div>
+              <div>
+                <CardHeadingTag class="font-heading text-xl font-bold text-ink sm:text-2xl">
+                  {t(lang, "academics.programmes.prePrimary.title")}
+                </CardHeadingTag>
+                <p class="mt-2 text-base leading-relaxed text-ink">
+                  {t(lang, "academics.programmes.prePrimary.description")}
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-6 border-t border-border pt-6">
+              <LabelHeadingTag class="font-heading text-sm font-semibold uppercase tracking-wider text-primary">
+                {t(lang, "academics.programmes.focusAreasLabel")}
+              </LabelHeadingTag>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                {
+                  prePrimaryFocusAreas.map((area) => (
+                    <li class="rounded-full border border-border bg-background px-3.5 py-1.5 text-sm font-medium text-ink">
+                      {area}
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary -->
+        <div
+          class="overflow-hidden rounded-xl border border-border bg-gradient-to-b from-white to-[#E8F0E4]"
+        >
+          <span class="block h-[3px] w-full bg-accent" aria-hidden="true" />
+          <div class="p-6 sm:p-8">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+              <div
+                class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-white"
+              >
+                <svg
+                  class="h-6 w-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+              </div>
+              <div>
+                <CardHeadingTag class="font-heading text-xl font-bold text-ink sm:text-2xl">
+                  {t(lang, "academics.programmes.primary.title")}
+                </CardHeadingTag>
+                <p class="mt-2 text-base leading-relaxed text-ink">
+                  {t(lang, "academics.programmes.primary.description")}
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="mt-6 grid grid-cols-1 gap-6 border-t border-border pt-6 md:grid-cols-2"
+            >
+              <div>
+                <LabelHeadingTag class="font-heading text-sm font-semibold uppercase tracking-wider text-primary">
+                  {t(lang, "academics.programmes.subjectsLabel")}
+                </LabelHeadingTag>
+                <ul class="mt-3 flex flex-wrap gap-2">
+                  {
+                    primarySubjects.map((subject) => (
+                      <li class="rounded-full border border-border bg-background px-3.5 py-1.5 text-sm font-medium text-ink">
+                        {subject}
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+
+              <div>
+                <LabelHeadingTag class="font-heading text-sm font-semibold uppercase tracking-wider text-primary">
+                  {t(lang, "academics.programmes.specialFocusLabel")}
+                </LabelHeadingTag>
+                <ul class="mt-3 space-y-2.5">
+                  {
+                    primarySpecialFocus.map((item) => (
+                      <li class="flex items-start gap-2.5 text-base text-ink">
+                        <span class="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+                          <svg
+                            class="h-3.5 w-3.5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle and Secondary -->
+        <div
+          class="overflow-hidden rounded-xl border border-border bg-gradient-to-b from-white to-[#E8F0E4]"
+        >
+          <span class="block h-[3px] w-full bg-accent" aria-hidden="true" />
+          <div class="p-6 sm:p-8">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+              <div
+                class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-white"
+              >
+                <svg
+                  class="h-6 w-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg>
+              </div>
+              <div>
+                <CardHeadingTag class="font-heading text-xl font-bold text-ink sm:text-2xl">
+                  {t(lang, "academics.programmes.secondary.title")}
+                </CardHeadingTag>
+                <p class="mt-2 text-base leading-relaxed text-ink">
+                  {t(lang, "academics.programmes.secondary.description")}
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="mt-6 grid grid-cols-1 gap-6 border-t border-border pt-6 md:grid-cols-2"
+            >
+              <div>
+                <LabelHeadingTag class="font-heading text-sm font-semibold uppercase tracking-wider text-primary">
+                  {t(lang, "academics.programmes.subjectsLabel")}
+                </LabelHeadingTag>
+                <ul class="mt-3 flex flex-wrap gap-2">
+                  {
+                    secondarySubjects.map((subject) => (
+                      <li class="rounded-full border border-border bg-background px-3.5 py-1.5 text-sm font-medium text-ink">
+                        {subject}
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+
+              <div>
+                <LabelHeadingTag class="font-heading text-sm font-semibold uppercase tracking-wider text-primary">
+                  {t(lang, "academics.programmes.specialFocusLabel")}
+                </LabelHeadingTag>
+                <ul class="mt-3 space-y-2.5">
+                  {
+                    secondarySpecialFocus.map((item) => (
+                      <li class="flex items-start gap-2.5 text-base text-ink">
+                        <span class="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+                          <svg
+                            class="h-3.5 w-3.5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SCHOOL TIMINGS -->
+  <section class="border-y border-border bg-surface py-14 sm:py-20">
+    <div class="mx-auto max-w-[1152px] px-4 sm:px-6">
+      <SectionHeading
+        as={SubHeadingTag}
+        title={t(lang, "academics.timings.title")}
+      />
+
+      <div class="mt-8">
+        <Card padding="p-6 sm:p-8">
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+            <div>
+              <p class="font-heading text-sm font-semibold uppercase tracking-wider text-primary">
+                {t(lang, "academics.timings.daysLabel")}
+              </p>
+              <p class="mt-1.5 text-lg font-bold text-ink">{timingsDays}</p>
+            </div>
+            <div>
+              <p class="font-heading text-sm font-semibold uppercase tracking-wider text-primary">
+                {t(lang, "academics.timings.timeLabel")}
+              </p>
+              <p class="mt-1.5 text-lg font-bold text-ink">{timingsHours}</p>
+            </div>
+            <div>
+              <p class="font-heading text-sm font-semibold uppercase tracking-wider text-primary">
+                {t(lang, "academics.timings.classesLabel")}
+              </p>
+              <p class="mt-1.5 text-lg font-bold text-ink">{classesValue}</p>
+            </div>
+          </div>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FACILITIES -->
+  <section class="bg-background py-14 sm:py-20">
+    <div class="mx-auto max-w-[1152px] px-4 sm:px-6">
+      <SectionHeading
+        as={SubHeadingTag}
+        title={t(lang, "academics.facilities.title")}
+        subtitle={t(lang, "academics.facilities.intro")}
+      />
+
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {
+          featuredFacilities.map((facility) => (
+            <div class="flex flex-col overflow-hidden rounded-xl border border-border bg-background transition-[transform,border-color] duration-200 md:hover:-translate-y-1 md:hover:border-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              {facility.image && (
+                <Image
+                  src={facility.image}
+                  alt={facility.alt}
+                  width={800}
+                  height={500}
+                  loading="lazy"
+                  class="h-56 w-full border-b border-border object-cover sm:h-64"
+                />
+              )}
+              <div class="p-6">
+                <div class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#E8F0E4] text-primary">
+                  {facility.key === "classrooms" && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="18" height="12" x="3" y="4" rx="2" />
+                      <path d="M2 20h20" />
+                      <path d="M8 16v4" />
+                      <path d="M16 16v4" />
+                    </svg>
+                  )}
+                  {facility.key === "playground" && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M3.6 9h16.8" />
+                      <path d="M3.6 15h16.8" />
+                      <path d="M11.5 3a17 17 0 0 0 0 18" />
+                      <path d="M12.5 3a17 17 0 0 1 0 18" />
+                    </svg>
+                  )}
+                </div>
+
+                <CardHeadingTag class="mt-4 font-heading text-xl font-bold text-ink">
+                  {facility.title}
+                </CardHeadingTag>
+                <p class="mt-2 text-base leading-relaxed text-muted">
+                  {facility.description}
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-12">
+        <CardHeadingTag class="font-heading text-lg font-bold text-primary">
+          {t(lang, "academics.facilities.moreTitle")}
+        </CardHeadingTag>
+
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            compactFacilities.map((facility) => (
+              <div class="flex flex-col rounded-xl border border-border bg-background p-4 transition-[transform,border-color] duration-200 sm:p-5 md:hover:-translate-y-1 md:hover:border-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                <div class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#E8F0E4] text-primary">
+                  {facility.key === "computerLab" && (
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="18" height="12" x="3" y="3" rx="2" />
+                      <path d="M7 21h10" />
+                      <path d="M12 15v6" />
+                    </svg>
+                  )}
+                  {facility.key === "readingResources" && (
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                    </svg>
+                  )}
+                  {facility.key === "transport" && (
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M8 6v6" />
+                      <path d="M16 6v6" />
+                      <path d="M2 12h19.6" />
+                      <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" />
+                      <circle cx="7" cy="18" r="2" />
+                      <path d="M9 18h5" />
+                      <circle cx="16" cy="18" r="2" />
+                    </svg>
+                  )}
+                  {facility.key === "drinkingWater" && (
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                    </svg>
+                  )}
+                  {facility.key === "toilets" && (
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="8" cy="5" r="2" />
+                      <path d="M8 9v11" />
+                      <path d="M5 14h6" />
+                      <circle cx="16" cy="5" r="2" />
+                      <path d="M16 9l-2 6h4l-2-6z" />
+                      <path d="M16 15v5" />
+                    </svg>
+                  )}
+                  {facility.key === "cctv" && (
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97" />
+                      <path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z" />
+                      <path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15" />
+                      <path d="M2 21v-4" />
+                    </svg>
+                  )}
+                  {facility.key === "activityLearning" && (
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 2v4" />
+                      <path d="m16.2 7.8 2.9-2.9" />
+                      <path d="M18 12h4" />
+                      <path d="m16.2 16.2 2.9 2.9" />
+                      <path d="M12 18v4" />
+                      <path d="m4.9 19.1 2.9-2.9" />
+                      <path d="M2 12h4" />
+                      <path d="m4.9 4.9 2.9 2.9" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  )}
+                  {facility.key === "teachingStaff" && (
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                  )}
+                </div>
+
+                <LabelHeadingTag class="mt-3 font-heading text-base font-bold text-ink">
+                  {facility.title}
+                </LabelHeadingTag>
+                <p class="mt-1.5 text-sm leading-relaxed text-muted">
+                  {facility.description}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TRANSPORT -->
+  <section class="border-y border-border bg-[#E8F0E4]/65 py-14 sm:py-20">
+    <div class="mx-auto max-w-[1152px] px-4 sm:px-6">
+      <SectionHeading
+        as={SubHeadingTag}
+        title={t(lang, "academics.transport.title")}
+        subtitle={t(lang, "academics.transport.intro")}
+      />
+
+      <div class="mt-8">
+        <CardHeadingTag class="font-heading text-lg font-bold text-primary">
+          {t(lang, "academics.transport.areasTitle")}
+        </CardHeadingTag>
+
+        <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+          {
+            transportAreas.map((area) => (
+              <li class="flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2.5 text-sm font-semibold text-ink sm:text-base">
+                <svg
+                  class="h-4 w-4 shrink-0 text-primary"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span class="break-words">{area}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="mt-4 text-base font-medium text-muted">
+          {t(lang, "academics.transport.otherNote")}
+        </p>
+
+        <p class="mt-4 text-base font-semibold text-ink">
+          {t(lang, "academics.transport.closing")}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CTA STRIP -->
+  <section class="bg-gradient-to-br from-primary to-primary-dark py-14 text-white sm:py-16">
+    <div class="mx-auto max-w-[1152px] px-4 sm:px-6">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <SubHeadingTag class="font-heading text-2xl font-bold leading-snug text-white sm:text-3xl">
+            {t(lang, "academics.cta.title")}
+          </SubHeadingTag>
+          <p class="mt-2 text-base text-white/90">{schoolInfo.timings}</p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <Button href={admissionsPath} variant="accent">
+            {t(lang, "academics.cta.admissionsBtn")}
+          </Button>
+          <Button href={`tel:${OFFICE_PHONE}`} variant="outline" tone="light">
+            {t(lang, "academics.cta.callBtn")}
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</PageShell>

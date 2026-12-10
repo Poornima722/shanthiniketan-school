@@ -1,0 +1,158 @@
+---
+import { getImage } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../Button.astro";
+import GalleryGrid, {
+  type CategoryOption,
+  type GalleryGridUI,
+  type ResolvedGalleryItem,
+} from "../GalleryGrid";
+import { INSTAGRAM_URL } from "../../config";
+import { galleryItems } from "../../data/content";
+import { getLocalePath, t, type Lang } from "../../i18n/utils";
+import { findImageByName } from "../../utils/images";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const homePath = getLocalePath(lang, "/");
+
+const resolvedItems = (
+  await Promise.all(
+    galleryItems.map(async (item): Promise<ResolvedGalleryItem | null> => {
+      const meta = findImageByName(item.file);
+      if (!meta) return null;
+
+      const thumbWidth = Math.min(600, meta.width);
+      const thumbHeight = Math.max(
+        1,
+        Math.round((thumbWidth / meta.width) * meta.height)
+      );
+
+      const largeWidth = Math.min(1600, meta.width);
+      const largeHeight = Math.max(
+        1,
+        Math.round((largeWidth / meta.width) * meta.height)
+      );
+
+      const [thumb, large] = await Promise.all([
+        getImage({ src: meta, width: thumbWidth, format: "webp" }),
+        getImage({ src: meta, width: largeWidth, format: "webp" }),
+      ]);
+
+      return {
+        file: item.file,
+        category: item.category,
+        caption: item.caption[lang],
+        thumbSrc: thumb.src,
+        thumbWidth,
+        thumbHeight,
+        largeSrc: large.src,
+        largeWidth,
+        largeHeight,
+      };
+    })
+  )
+).filter((item): item is ResolvedGalleryItem => item !== null);
+
+const categories: CategoryOption[] = [
+  { key: "all", label: t(lang, "gallery.categories.all") },
+  { key: "campus", label: t(lang, "gallery.categories.campus") },
+  { key: "events", label: t(lang, "gallery.categories.events") },
+  { key: "achievements", label: t(lang, "gallery.categories.achievements") },
+  { key: "activities", label: t(lang, "gallery.categories.activities") },
+  { key: "staff", label: t(lang, "gallery.categories.staff") },
+];
+
+const ui: GalleryGridUI = {
+  filterAria: t(lang, "gallery.grid.filterAria"),
+  lightboxAria: t(lang, "gallery.grid.lightboxAria"),
+  closeAria: t(lang, "gallery.grid.closeAria"),
+  prevAria: t(lang, "gallery.grid.prevAria"),
+  nextAria: t(lang, "gallery.grid.nextAria"),
+  openPhotoAria: t(lang, "gallery.grid.openPhotoAria"),
+  emptyMessage: t(lang, "gallery.grid.emptyMessage"),
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={t(lang, "gallery.seo.title")}
+  description={t(lang, "gallery.seo.description")}
+  path="/gallery"
+>
+  <!-- 1. BANNER -->
+  <section class="bg-gradient-to-br from-primary-dark via-primary to-primary-dark text-white">
+    <div class="mx-auto max-w-[1152px] px-4 py-12 sm:px-6 sm:py-16">
+      <nav
+        aria-label={t(lang, "gallery.banner.breadcrumbAria")}
+        class="mb-3 flex flex-wrap items-center gap-2 text-sm text-white/90"
+      >
+        <a
+          href={homePath}
+          class="inline-flex min-h-[44px] items-center rounded-lg px-1 font-medium text-white underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          {t(lang, "gallery.banner.breadcrumbHome")}
+        </a>
+        <span aria-hidden="true" class="text-white/70">/</span>
+        <span aria-current="page" class="font-semibold text-accent">
+          {t(lang, "gallery.banner.breadcrumbCurrent")}
+        </span>
+      </nav>
+
+      <h1
+        class="font-heading text-3xl font-bold tracking-tight text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.35)] sm:text-4xl"
+      >
+        {t(lang, "gallery.banner.title")}
+      </h1>
+
+      <p class="mt-4 max-w-3xl text-base leading-relaxed text-white/95 sm:text-lg">
+        {t(lang, "gallery.banner.intro")}
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. GALLERY -->
+  <section class="bg-background py-12 sm:py-16">
+    <div class="mx-auto max-w-[1152px] px-4 sm:px-6">
+      <h2 class="sr-only">{t(lang, "gallery.grid.heading")}</h2>
+      <GalleryGrid client:visible items={resolvedItems} categories={categories} ui={ui} />
+    </div>
+  </section>
+
+  <!-- 3. INSTAGRAM STRIP -->
+  <section class="border-t border-border bg-[#E8F0E4]/65 py-12 sm:py-14">
+    <div class="mx-auto max-w-[1152px] px-4 sm:px-6">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <p class="font-heading text-lg font-semibold text-ink sm:text-xl">
+          {t(lang, "gallery.instagram.text")}
+        </p>
+        <Button
+          href={INSTAGRAM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="primary"
+          class="shrink-0 self-start sm:self-auto"
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+          </svg>
+          <span>{t(lang, "gallery.instagram.button")}</span>
+        </Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

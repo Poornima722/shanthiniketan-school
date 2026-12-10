@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import type { Lang } from "../i18n/utils";
+
+interface Props {
+  mode: "page" | "section";
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string;
+  id?: string;
+}
+
+const { mode, lang, title, description, path, id } = Astro.props;
+---
+
+{
+  mode === "page" ? (
+    <BaseLayout lang={lang} title={title} description={description} path={path}>
+      <slot />
+    </BaseLayout>
+  ) : (
+    <div id={id} data-scroll-section>
+      <slot />
+    </div>
+  )
+}

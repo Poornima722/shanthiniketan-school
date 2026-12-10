@@ -1,0 +1,101 @@
+---
+import "../styles/global.css";
+import FloatingContact from "../components/FloatingContact.astro";
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar.astro";
+import SchoolSchema from "../components/SchoolSchema.astro";
+import { SCHOOL_INFO, SITE_URL } from "../config";
+import { getLocalePath, t, type Lang } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string;
+  ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogImageAlt?: string;
+  noindex?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  path,
+  ogImage = "/og-image.jpg",
+  ogImageWidth = 1200,
+  ogImageHeight = 630,
+  ogImageAlt = t(lang, "common.ogImageAlt"),
+  noindex = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(getLocalePath(lang, path), SITE_URL).toString();
+const enUrl = new URL(getLocalePath("en", path), SITE_URL).toString();
+const knUrl = new URL(getLocalePath("kn", path), SITE_URL).toString();
+const resolvedOgImage = new URL(ogImage, SITE_URL).toString();
+const ogLocale = lang === "kn" ? "kn_IN" : "en_IN";
+const ogLocaleAlternate = lang === "kn" ? "en_IN" : "kn_IN";
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1B5E20" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="kn" href={knUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SCHOOL_INFO[lang].name} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlternate} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image:width" content={String(ogImageWidth)} />
+    <meta property="og:image:height" content={String(ogImageHeight)} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    {path === "/" && <SchoolSchema />}
+  </head>
+  <body
+    class:list={[
+      "flex min-h-screen flex-col bg-background text-base text-ink antialiased",
+      lang === "kn" ? "font-kannada" : "font-sans",
+    ]}
+  >
+    <a
+      href="#content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:font-semibold focus:text-white focus:outline-2 focus:outline-offset-2 focus:outline-accent"
+    >
+      {t(lang, "common.skipToContent")}
+    </a>
+
+    <Navbar lang={lang} path={path} />
+
+    <main id="content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+    <FloatingContact lang={lang} />
+  </body>
+</html>

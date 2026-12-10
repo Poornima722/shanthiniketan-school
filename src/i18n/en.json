@@ -1,0 +1,477 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "academics": "Academics",
+    "gallery": "Gallery",
+    "contact": "Contact"
+  },
+  "langToggle": {
+    "label": "ಕನ್ನಡ",
+    "ariaLabel": "Switch language to Kannada"
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "logoAlt": "Shanthiniketan Public School logo",
+    "ogImageAlt": "Shanthiniketan Public School campus in Anjuricamp, Gangavathi",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "mainNavAria": "Main navigation",
+    "mobileNavAria": "Mobile navigation"
+  },
+  "footer": {
+    "bio": "Nursery to Class 10 English-medium school in Gangavathi Taluk, established in 2011-12, nurturing 450 students under the Karnataka State Board.",
+    "quickLinksHeading": "Quick Links",
+    "contactHeading": "Contact & Timings",
+    "connectHeading": "Connect",
+    "addressLabel": "Address",
+    "phoneLabel": "Office Phone",
+    "timingsLabel": "Timings",
+    "schoolChimesLabel": "SchoolChimes App",
+    "instagramAria": "Shanthiniketan Public School on Instagram",
+    "footerNavAria": "Footer navigation",
+    "copyright": "All rights reserved."
+  },
+  "floating": {
+    "callAria": "Call school office",
+    "whatsappAria": "Message Principal on WhatsApp"
+  },
+  "home": {
+    "seo": {
+      "title": "Shanthiniketan Public School, Anjuricamp, Gangavathi, Koppal | Nursery to Class 10",
+      "description": "Shanthiniketan Public School in Anjuricamp, Gangavathi, Koppal offers English-medium education from Nursery to Class 10 under the Karnataka State Board."
+    },
+    "hero": {
+      "badge": "Admissions Open 2027-28",
+      "admissionsBtn": "Admissions Info",
+      "contactBtn": "Contact Us",
+      "imageAlt": "Shanthiniketan Public School campus in Anjuricamp, Gangavathi Taluk"
+    },
+    "stats": {
+      "heading": "School Overview",
+      "established": "Est. 2011-12",
+      "students": "450 Students",
+      "classes": "Nursery to Class 10",
+      "board": "Karnataka State Board"
+    },
+    "about": {
+      "label": "About Us",
+      "title": "Nurturing Rural Talent Since 2011-12",
+      "intro": "Shanthiniketan Public School was established in 2011-12 with the vision of providing quality education at an affordable cost, especially for children from rural and surrounding villages. Starting with just 53 students in a rented bamboo-shed building, the school today serves 450 students from Nursery to Class 10.",
+      "readMore": "Read More",
+      "quote": "Every child has a wonderful talent hidden within. Recognising it, encouraging it and showing the way to a bright future is true education.",
+      "principal": "Smt. Shobha, Principal",
+      "principalAlt": "Smt. Shobha, Principal of Shanthiniketan Public School"
+    },
+    "wings": {
+      "label": "Academics",
+      "title": "Academic Wings",
+      "subtitle": "Structured learning from Nursery to Class 10 following CBSE and ICSE curriculum textbooks under the Karnataka State Board.",
+      "linkLabel": "Explore Academics",
+      "prePrimary": {
+        "title": "Pre-Primary (Nursery to UKG)",
+        "description": "Montessori-based learning through play, exploration and practical activities."
+      },
+      "primary": {
+        "title": "Primary (Classes 1 to 5)",
+        "description": "Strong foundations in reading, writing, spoken English and activity-based learning."
+      },
+      "secondary": {
+        "title": "Middle and Secondary (Classes 6 to 10)",
+        "description": "Concept-based teaching, remedial support and SSLC examination preparation."
+      }
+    },
+    "facilities": {
+      "label": "Campus",
+      "title": "Facilities & Student Care",
+      "viewAll": "View all facilities",
+      "items": {
+        "classrooms": "Classrooms",
+        "computerLab": "Computer Lab",
+        "readingResources": "Reading Resources",
+        "playground": "Playground and Sports",
+        "transport": "Transport",
+        "drinkingWater": "Safe Drinking Water",
+        "toilets": "Separate Toilets",
+        "cctv": "CCTV Surveillance"
+      }
+    },
+    "highlights": {
+      "label": "Achievements & Campus Life",
+      "title": "School Highlights",
+      "viewGallery": "View Gallery",
+      "topper": {
+        "badge": "Topper, SSLC 2025-26",
+        "title": "Poorvik S, School Topper with 96.8%",
+        "description": "Poorvik S secured first rank with 96.8% in the first SSLC batch of Shanthiniketan Public School (2025-26). The school's achievement was recognised at the Sriram Nagar cluster level, and reflects the dedication of our students, teachers and management."
+      },
+      "sslc": {
+        "badge": "Result, SSLC 2025-26",
+        "title": "100% SSLC Result 2025-26",
+        "description": "Shanthiniketan Public School proudly achieved a 100% pass result in its first SSLC batch.",
+        "stats": {
+          "appeared": "Students Appeared",
+          "distinction": "Distinction",
+          "firstClass": "First Class",
+          "secondClass": "Second Class"
+        }
+      },
+      "prathibha": {
+        "badge": "Cluster-Level Event",
+        "title": "Sriram Nagar Cluster-Level Prathibha Karanji",
+        "description": "Shanthiniketan Public School proudly hosted the Sriram Nagar Cluster-Level Prathibha Karanji at its campus. Students from approximately 17 schools took part in cultural and educational competitions, making it a memorable celebration of talent and creativity."
+      },
+      "activity": {
+        "title": "Activity-Based Learning",
+        "description": "Creative classroom activities, English communication exercises, environmental awareness programmes and educational games.",
+        "alt": "Students engaged in activity-based learning at Shanthiniketan Public School"
+      },
+      "cultural": {
+        "title": "Cultural Celebrations",
+        "description": "Regular cultural celebrations, special assemblies and educational programmes build leadership, teamwork and discipline.",
+        "alt": "Cultural celebration and assembly at Shanthiniketan Public School"
+      }
+    },
+    "admissions": {
+      "title": "Admissions Open 2027-28",
+      "classes": "Nursery to Class 10",
+      "detailsPrompt": "For admission details and fees, please contact the school office.",
+      "timingsLabel": "School Timings",
+      "phoneLabel": "Office Phone",
+      "callBtn": "Call Now",
+      "contactBtn": "Contact Us",
+      "docsSummary": "Documents required for admission",
+      "d1": "Copy of the child's Birth Certificate",
+      "d2": "Copy of the child's Aadhaar Card",
+      "d3": "Recent passport-size photographs of the child",
+      "d4": "Copy of the parent's Aadhaar Card",
+      "d5": "Transfer Certificate (TC) from the previous school, if applicable",
+      "d6": "Previous class marks card, if applicable",
+      "d7": "Caste and income certificate, if applicable",
+      "docsNote": "Required documents may vary by class and the student's previous school. Please confirm with the school office."
+    },
+    "galleryPreview": {
+      "viewMore": "View More Photos"
+    }
+  },
+  "about": {
+    "seo": {
+      "title": "About Shanthiniketan Public School | Anjuricamp, Gangavathi, Koppal",
+      "description": "Learn about Shanthiniketan Public School in Anjuricamp, Gangavathi Taluk, Koppal District—our history since 2011-12, vision, mission, and Principal's message."
+    },
+    "banner": {
+      "title": "About Us",
+      "breadcrumbAria": "Breadcrumb",
+      "breadcrumbHome": "Home",
+      "breadcrumbCurrent": "About Us",
+      "imageAlt": "Aerial view of Shanthiniketan Public School campus in Anjuricamp, Gangavathi Taluk"
+    },
+    "history": {
+      "title": "Our History and Background",
+      "imageAlt": "Shanthiniketan Public School campus grounds and buildings in Anjuricamp",
+      "p1": "Shanthiniketan Public School was established in the academic year 2011-2012 with the vision of providing quality education at an affordable cost, especially for children from rural and surrounding villages.",
+      "p2": "Our journey began with just 53 students in a small rented bamboo-shed building. With the continuous dedication, commitment and hard work of the management, teachers and staff, the school has grown into an educational institution serving hundreds of students.",
+      "p3": "For more than a decade, we have remained committed to academic excellence, moral values, discipline and the overall development of every child.",
+      "p4": "We believe that every child deserves quality education and equal opportunities to build a successful future.",
+      "highlightEstablished": "Established",
+      "highlightStart": "Students at the start",
+      "highlightToday": "Students today"
+    },
+    "vision": {
+      "title": "Our Vision",
+      "text": "To develop knowledgeable, confident, disciplined and responsible individuals by providing quality education, strong moral values and opportunities for holistic development."
+    },
+    "mission": {
+      "title": "Our Mission",
+      "b1": "To provide quality education at an affordable cost.",
+      "b2": "To make quality education accessible to rural children.",
+      "b3": "To create a child-friendly and activity-based learning environment.",
+      "b4": "To develop academic excellence, creativity and critical thinking.",
+      "b5": "To promote discipline, responsibility and moral values.",
+      "b6": "To encourage physical, mental, social and emotional development.",
+      "b7": "To prepare students to become responsible citizens and future leaders."
+    },
+    "principal": {
+      "title": "Principal's Message",
+      "imageAlt": "Smt. Shobha, Principal of Shanthiniketan Public School",
+      "salutation": "Dear Parents and Students,",
+      "p1": "It gives me immense pleasure to welcome you to Shanthiniketan Public School.",
+      "p2": "We believe that education is not merely about academic achievement but also about developing good character, discipline, confidence and life skills.",
+      "p3": "Our dedicated team of teachers works continuously to create a positive and supportive learning environment where every child gets an opportunity to learn, explore and grow.",
+      "p4": "We focus on academic excellence, moral values, creativity, communication skills and the overall development of our students.",
+      "p5": "Together with parents, we strive to build a strong foundation for every child's bright future.",
+      "closing": "With Best Wishes,",
+      "name": "Smt. Shobha",
+      "qualification": "M.A., B.Ed.",
+      "role": "Principal"
+    },
+    "profile": {
+      "title": "School Profile",
+      "labels": {
+        "board": "Board",
+        "medium": "Medium of Instruction",
+        "established": "Established",
+        "classes": "Classes",
+        "students": "Students",
+        "udise": "UDISE Code",
+        "timings": "School Timings"
+      },
+      "values": {
+        "board": "Karnataka State Board (follows CBSE and ICSE curriculum textbooks)",
+        "medium": "English",
+        "classes": "Nursery to Class 10"
+      }
+    },
+    "journey": {
+      "title": "Our Journey and Commitment",
+      "text": "From starting with just 53 students in 2011-2012 to growing into an institution serving 450 children, Shanthiniketan Public School has travelled a meaningful journey. Our commitment remains strong: to provide affordable quality education, nurture good values and create opportunities for children from rural communities. We believe that every child has the potential to achieve great things when given the right guidance, encouragement and education.",
+      "admissionsBtn": "Admissions Info"
+    }
+  },
+  "academics": {
+    "seo": {
+      "title": "Academics and Facilities | Shanthiniketan Public School, Gangavathi, Koppal",
+      "description": "Explore Nursery to Class 10 academic programmes, activity-based learning, transport and student facilities at Shanthiniketan Public School in Anjuricamp."
+    },
+    "banner": {
+      "title": "Academics",
+      "breadcrumbAria": "Breadcrumb",
+      "breadcrumbHome": "Home",
+      "breadcrumbCurrent": "Academics",
+      "intro": "We provide education from Nursery to Class 10, focusing on academic excellence, conceptual understanding, activity-based learning and personality development. Our teaching approach is supported by CBSE and ICSE curriculum-based textbooks and child-centred learning methods."
+    },
+    "programmes": {
+      "title": "Our Academic Programmes",
+      "subjectsLabel": "Subjects",
+      "specialFocusLabel": "Special Focus",
+      "focusAreasLabel": "Focus Areas",
+      "prePrimary": {
+        "title": "Pre-Primary (Nursery to UKG)",
+        "description": "Our Montessori-based pre-primary programme encourages children to learn through play, exploration and practical activities.",
+        "f1": "English Alphabet and Phonics",
+        "f2": "Kannada and Hindi Basics",
+        "f3": "Numbers and Basic Mathematics",
+        "f4": "Rhymes, Stories and Shlokas",
+        "f5": "Drawing and Colouring",
+        "f6": "Montessori Activities",
+        "f7": "Communication and Speaking Skills",
+        "f8": "Good Habits and Personal Hygiene",
+        "f9": "Social Skills and Physical Activities"
+      },
+      "primary": {
+        "title": "Primary (Classes 1 to 5)",
+        "description": "We focus on building strong foundational knowledge and essential learning skills.",
+        "s1": "English",
+        "s2": "Kannada",
+        "s3": "Hindi",
+        "s4": "Mathematics",
+        "s5": "Environmental Studies",
+        "s6": "General Knowledge",
+        "s7": "Computer Education",
+        "s8": "Physical Education",
+        "s9": "Art and Craft",
+        "s10": "Moral Education",
+        "sf1": "Reading and Writing Skills",
+        "sf2": "Spoken English",
+        "sf3": "Activity-Based Learning",
+        "sf4": "Communication Skills",
+        "sf5": "Creative Thinking",
+        "sf6": "Regular Assessments"
+      },
+      "secondary": {
+        "title": "Middle and Secondary (Classes 6 to 10)",
+        "description": "Our middle and secondary sections focus on conceptual learning, academic achievement and preparation for future challenges.",
+        "s1": "English",
+        "s2": "Kannada",
+        "s3": "Hindi",
+        "s4": "Mathematics",
+        "s5": "Science",
+        "s6": "Social Science",
+        "s7": "Computer Education",
+        "s8": "Physical Education",
+        "s9": "General Knowledge",
+        "sf1": "Concept-Based Teaching",
+        "sf2": "Practical and Activity-Based Learning",
+        "sf3": "Remedial Classes",
+        "sf4": "Individual Academic Support",
+        "sf5": "Regular Slip Tests and Assessments",
+        "sf6": "SSLC Examination Preparation",
+        "sf7": "Communication and Life Skills"
+      }
+    },
+    "timings": {
+      "title": "School Timings",
+      "daysLabel": "Days",
+      "timeLabel": "Time",
+      "classesLabel": "Classes",
+      "classesValue": "Nursery to Class 10"
+    },
+    "facilities": {
+      "title": "School Facilities",
+      "intro": "We provide a peaceful, safe and student-friendly environment that supports effective learning and overall development.",
+      "moreTitle": "More Facilities",
+      "classrooms": {
+        "title": "Classrooms",
+        "description": "Comfortable and well-maintained classrooms that encourage active participation and effective learning.",
+        "alt": "Classroom at Shanthiniketan Public School"
+      },
+      "computerLab": {
+        "title": "Computer Laboratory",
+        "description": "Computer learning facilities that help students develop basic digital knowledge and technological skills."
+      },
+      "readingResources": {
+        "title": "Reading Resources",
+        "description": "The school encourages reading habits and language development through available books and learning resources."
+      },
+      "playground": {
+        "title": "Playground and Sports",
+        "description": "Outdoor games and physical activities that promote fitness, teamwork, confidence and sportsmanship.",
+        "alt": "Playground and sports area at Shanthiniketan Public School"
+      },
+      "transport": {
+        "title": "School Transportation",
+        "description": "Transportation facilities connecting the school with nearby villages and surrounding areas."
+      },
+      "drinkingWater": {
+        "title": "Safe Drinking Water",
+        "description": "Drinking water facilities for students and staff."
+      },
+      "toilets": {
+        "title": "Separate Toilets",
+        "description": "Separate toilet facilities for boys and girls, with a focus on hygiene and cleanliness."
+      },
+      "cctv": {
+        "title": "CCTV Surveillance",
+        "description": "CCTV cameras installed across important areas of the campus to support student safety."
+      },
+      "activityLearning": {
+        "title": "Activity-Based Learning",
+        "description": "Regular educational activities, demonstrations, creative exercises and practical learning experiences."
+      },
+      "teachingStaff": {
+        "title": "Dedicated Teaching Staff",
+        "description": "Experienced and committed teachers who guide, encourage and support students in their academic journey."
+      }
+    },
+    "transport": {
+      "title": "Transportation Facilities",
+      "intro": "Shanthiniketan Public School provides school transportation facilities for students from nearby villages and surrounding areas. Our transportation service helps children access quality education conveniently.",
+      "areasTitle": "Areas Covered",
+      "a1": "Kuntoji",
+      "a2": "Sriram Nagar",
+      "a3": "Mustur",
+      "a4": "Ulinoor",
+      "a5": "Jamapur",
+      "a6": "Arunodaya Camp",
+      "a7": "Baragur",
+      "a8": "Acharnarasapur",
+      "otherNote": "Other nearby villages",
+      "closing": "We are committed to providing convenient transportation facilities for our students."
+    },
+    "cta": {
+      "title": "Admissions Open 2027-28",
+      "admissionsBtn": "Admissions Info",
+      "callBtn": "Call Now"
+    }
+  },
+  "gallery": {
+    "seo": {
+      "title": "Photo Gallery | Shanthiniketan Public School, Anjuricamp, Gangavathi, Koppal",
+      "description": "Browse photos of school celebrations, student achievements, campus facilities and activities at Shanthiniketan Public School in Anjuricamp, Gangavathi."
+    },
+    "banner": {
+      "title": "Gallery",
+      "breadcrumbAria": "Breadcrumb",
+      "breadcrumbHome": "Home",
+      "breadcrumbCurrent": "Gallery",
+      "intro": "Our gallery captures the joyful learning experiences, school celebrations, student achievements and memorable moments of Shanthiniketan Public School."
+    },
+    "categories": {
+      "all": "All",
+      "campus": "Campus",
+      "events": "Events",
+      "achievements": "Achievements",
+      "activities": "Activities",
+      "staff": "Staff and Guests"
+    },
+    "grid": {
+      "heading": "School Photos",
+      "filterAria": "Filter photos by category",
+      "lightboxAria": "Photo preview",
+      "closeAria": "Close photo preview",
+      "prevAria": "Previous photo",
+      "nextAria": "Next photo",
+      "openPhotoAria": "View larger photo",
+      "emptyMessage": "No photos available in this category."
+    },
+    "instagram": {
+      "text": "See more photos and updates on our Instagram page.",
+      "button": "Follow on Instagram"
+    }
+  },
+  "contact": {
+    "seo": {
+      "title": "Contact Shanthiniketan Public School | Anjuricamp, Gangavathi, Koppal",
+      "description": "Contact Shanthiniketan Public School at Anjuricamp, Gangavathi, Koppal - 583282 by calling 8073371992, Monday to Saturday, 9:00 AM to 5:00 PM."
+    },
+    "banner": {
+      "title": "Contact Us",
+      "breadcrumbAria": "Breadcrumb",
+      "breadcrumbHome": "Home",
+      "breadcrumbCurrent": "Contact Us",
+      "intro": "We would be happy to hear from you. Call or message the school office for admission details, fees and any other information."
+    },
+    "cards": {
+      "heading": "Ways to Reach Us",
+      "call": {
+        "title": "Call the School Office",
+        "button": "Call Now"
+      },
+      "whatsapp": {
+        "title": "Message on WhatsApp",
+        "note": "Quick questions are welcome.",
+        "button": "WhatsApp Us"
+      },
+      "address": {
+        "title": "Visit Us",
+        "button": "Get Directions"
+      },
+      "timings": {
+        "title": "School Timings",
+        "admissionsOpen": "Admissions Open 2027-28",
+        "button": "Admission Info"
+      }
+    },
+    "map": {
+      "title": "Find Us on the Map",
+      "iframeTitle": "Map showing the location of Shanthiniketan Public School",
+      "openLink": "Open in Google Maps"
+    },
+    "moreWays": {
+      "title": "More Ways to Stay in Touch",
+      "schoolChimes": {
+        "title": "SchoolChimes App",
+        "text": "Already a parent? Use the SchoolChimes app for attendance, marks and updates.",
+        "button": "Get the SchoolChimes App"
+      },
+      "instagram": {
+        "title": "Instagram",
+        "text": "Follow us for photos and school updates.",
+        "button": "Follow on Instagram"
+      }
+    }
+  },
+  "notFound": {
+    "seo": {
+      "title": "Page Not Found | Shanthiniketan Public School",
+      "description": "The requested page could not be found on the Shanthiniketan Public School, Anjuricamp website. Visit our home page or contact the school office."
+    },
+    "code": "404",
+    "heading": "Page not found",
+    "message": "The page you are looking for does not exist or has moved.",
+    "homeButton": "Go to Home",
+    "contactButton": "Contact Us"
+  }
+}

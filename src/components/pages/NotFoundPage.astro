@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../Button.astro";
+import Card from "../Card.astro";
+import { getLocalePath, t, type Lang } from "../../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const homePath = getLocalePath(lang, "/");
+const contactPath = getLocalePath(lang, "/contact");
+---
+
+<BaseLayout
+  lang={lang}
+  title={t(lang, "notFound.seo.title")}
+  description={t(lang, "notFound.seo.description")}
+  path="/404"
+  noindex={true}
+>
+  <section class="bg-surface py-16 sm:py-24">
+    <div class="mx-auto max-w-[1152px] px-4 sm:px-6">
+      <Card
+        padding="p-8 sm:p-12"
+        class="mx-auto max-w-xl bg-gradient-to-b from-white to-[#E8F0E4]/60 text-center"
+      >
+        <p
+          class="font-heading text-6xl font-bold tracking-tight text-primary sm:text-7xl"
+        >
+          {t(lang, "notFound.code")}
+        </p>
+        <div
+          class="mx-auto mt-4 h-1 w-14 rounded-full bg-accent"
+          aria-hidden="true"
+        >
+        </div>
+        <h1
+          class="mt-5 font-heading text-2xl font-bold tracking-tight text-ink sm:text-3xl"
+        >
+          {t(lang, "notFound.heading")}
+        </h1>
+        <p class="mt-3 text-base leading-relaxed text-muted">
+          {t(lang, "notFound.message")}
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Button href={homePath} variant="accent">
+            {t(lang, "notFound.homeButton")}
+          </Button>
+          <Button href={contactPath} variant="outline">
+            {t(lang, "notFound.contactButton")}
+          </Button>
+        </div>
+      </Card>
+    </div>
+  </section>
+</BaseLayout>

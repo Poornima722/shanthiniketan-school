@@ -1,0 +1,51 @@
+---
+import { getLocalePath, t, type Lang } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+  path: string;
+  class?: string;
+}
+
+const { lang, path, class: className = "" } = Astro.props;
+const targetLang: Lang = lang === "en" ? "kn" : "en";
+const href = getLocalePath(targetLang, path);
+const isHome = path === "/";
+---
+
+<a
+  href={href}
+  hreflang={targetLang}
+  lang={targetLang}
+  data-lang-toggle-home={isHome ? "true" : "false"}
+  data-base-href={href}
+  aria-label={t(lang, "langToggle.ariaLabel")}
+  class:list={[
+    "inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-border bg-background px-3 text-sm font-semibold text-primary transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark",
+    className,
+  ]}
+>
+  {t(lang, "langToggle.label")}
+</a>
+
+<script>
+  const homeToggles = document.querySelectorAll<HTMLAnchorElement>(
+    "[data-lang-toggle-home='true']"
+  );
+
+  if (homeToggles.length > 0) {
+    const syncToggleHash = () => {
+      const hash = window.location.hash;
+      homeToggles.forEach((link) => {
+        const baseHref = link.dataset.baseHref || link.getAttribute("href") || "/";
+        link.setAttribute("href", hash ? `${baseHref}${hash}` : baseHref);
+      });
+    };
+
+    syncToggleHash();
+    window.addEventListener("hashchange", syncToggleHash);
+    homeToggles.forEach((link) => {
+      link.addEventListener("click", syncToggleHash);
+    });
+  }
+</script>

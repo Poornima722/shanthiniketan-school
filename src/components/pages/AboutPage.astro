@@ -1,0 +1,388 @@
+---
+import { Image } from "astro:assets";
+import Button from "../Button.astro";
+import Card from "../Card.astro";
+import PageShell from "../PageShell.astro";
+import SectionHeading from "../SectionHeading.astro";
+import {
+  SCHOOL_BOARD,
+  SCHOOL_CLASSES,
+  SCHOOL_ESTABLISHED,
+  SCHOOL_INFO,
+  SCHOOL_MEDIUM,
+  SCHOOL_STUDENTS_COUNT,
+  SCHOOL_UDISE_CODE,
+} from "../../config";
+import { getLocalePath, t, type Lang } from "../../i18n/utils";
+import { findImage } from "../../utils/images";
+
+interface Props {
+  lang: Lang;
+  mode?: "page" | "section";
+  id?: string;
+}
+
+const { lang, mode = "page", id } = Astro.props;
+const isSection = mode === "section";
+const SubHeadingTag = isSection ? "h3" : "h2";
+const schoolInfo = SCHOOL_INFO[lang];
+
+const droneImage =
+  findImage("campus", "drone-view") ?? findImage("gallery", "drone-view");
+const campusImage = findImage("campus", "campus");
+const bannerImage = droneImage ?? campusImage;
+const historyImage = droneImage;
+const principalImage = findImage("principal", "principal");
+
+const homePath = getLocalePath(lang, "/");
+const admissionsPath = `${homePath}#admissions`;
+
+const historyParagraphs = [
+  t(lang, "about.history.p1"),
+  t(lang, "about.history.p2"),
+  t(lang, "about.history.p3"),
+  t(lang, "about.history.p4"),
+];
+
+const historyHighlights = [
+  { value: SCHOOL_ESTABLISHED, label: t(lang, "about.history.highlightEstablished") },
+  { value: "53", label: t(lang, "about.history.highlightStart") },
+  { value: String(SCHOOL_STUDENTS_COUNT), label: t(lang, "about.history.highlightToday") },
+];
+
+const missionBullets = [
+  t(lang, "about.mission.b1"),
+  t(lang, "about.mission.b2"),
+  t(lang, "about.mission.b3"),
+  t(lang, "about.mission.b4"),
+  t(lang, "about.mission.b5"),
+  t(lang, "about.mission.b6"),
+  t(lang, "about.mission.b7"),
+];
+
+const principalParagraphs = [
+  t(lang, "about.principal.p1"),
+  t(lang, "about.principal.p2"),
+  t(lang, "about.principal.p3"),
+  t(lang, "about.principal.p4"),
+  t(lang, "about.principal.p5"),
+];
+
+const profileRows = [
+  {
+    label: t(lang, "about.profile.labels.board"),
+    value: lang === "en" ? SCHOOL_BOARD : t(lang, "about.profile.values.board"),
+  },
+  {
+    label: t(lang, "about.profile.labels.medium"),
+    value: lang === "en" ? SCHOOL_MEDIUM : t(lang, "about.profile.values.medium"),
+  },
+  {
+    label: t(lang, "about.profile.labels.established"),
+    value: SCHOOL_ESTABLISHED,
+  },
+  {
+    label: t(lang, "about.profile.labels.classes"),
+    value: lang === "en" ? SCHOOL_CLASSES : t(lang, "about.profile.values.classes"),
+  },
+  {
+    label: t(lang, "about.profile.labels.students"),
+    value: String(SCHOOL_STUDENTS_COUNT),
+  },
+  {
+    label: t(lang, "about.profile.labels.udise"),
+    value: SCHOOL_UDISE_CODE,
+  },
+  {
+    label: t(lang, "about.profile.labels.timings"),
+    value: schoolInfo.timings,
+  },
+];
+---
+
+<PageShell
+  mode={mode}
+  lang={lang}
+  title={t(lang, "about.seo.title")}
+  description={t(lang, "about.seo.description")}
+  path="/about"
+  id={id}
+>
+  {
+    mode === "page" && (
+      <section class="relative overflow-hidden bg-primary-dark text-white">
+        {bannerImage && (
+          <Image
+            src={bannerImage}
+            alt={t(lang, "about.banner.imageAlt")}
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
+            widths={[640, 1024, 1536]}
+            sizes="100vw"
+            class="absolute inset-0 h-full w-full object-cover opacity-30"
+          />
+        )}
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-primary-dark/92 via-primary-dark/85 to-primary/80"
+          aria-hidden="true"
+        />
+
+        <div class="relative mx-auto max-w-[1152px] px-4 py-12 sm:px-6 sm:py-16">
+          <nav
+            aria-label={t(lang, "about.banner.breadcrumbAria")}
+            class="mb-3 flex flex-wrap items-center gap-2 text-sm text-white/90"
+          >
+            <a
+              href={homePath}
+              class="inline-flex min-h-[44px] items-center rounded-lg px-1 font-medium text-white underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {t(lang, "about.banner.breadcrumbHome")}
+            </a>
+            <span aria-hidden="true" class="text-white/70">/</span>
+            <span aria-current="page" class="font-semibold text-accent">
+              {t(lang, "about.banner.breadcrumbCurrent")}
+            </span>
+          </nav>
+
+          <h1
+            class="font-heading text-3xl font-bold tracking-tight text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)] sm:text-4xl"
+          >
+            {t(lang, "about.banner.title")}
+          </h1>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- 2. HISTORY -->
+  <section class="bg-background py-14 sm:py-20">
+    <div class="mx-auto max-w-[1152px] px-4 sm:px-6">
+      {
+        isSection && (
+          <SectionHeading
+            as="h2"
+            title={t(lang, "about.banner.title")}
+            class="mb-10"
+          />
+        )
+      }
+      <SectionHeading
+        as={SubHeadingTag}
+        title={t(lang, "about.history.title")}
+      />
+
+      <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+        <div class:list={[historyImage ? "lg:col-span-7" : "lg:col-span-12"]}>
+          <div class="space-y-4 text-base leading-relaxed text-ink">
+            {historyParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </div>
+
+        {
+          historyImage && (
+            <div class="lg:col-span-5">
+              <div class="overflow-hidden rounded-xl border border-border bg-surface p-2">
+                <Image
+                  src={historyImage}
+                  alt={t(lang, "about.history.imageAlt")}
+                  width={800}
+                  height={600}
+                  loading="lazy"
+                  class="aspect-[4/3] w-full rounded-xl object-cover"
+                />
+              </div>
+            </div>
+          )
+        }
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {
+          historyHighlights.map((item) => (
+            <div class="flex flex-col items-center justify-center rounded-xl border border-[#2E7D32] bg-gradient-to-br from-primary to-primary-dark p-5 text-center text-white">
+              <p class="font-heading text-2xl font-bold tracking-tight text-accent sm:text-3xl">
+                {item.value}
+              </p>
+              <p class="mt-1 text-sm font-medium text-white/95 sm:text-base">
+                {item.label}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. VISION AND MISSION -->
+  <section class="border-y border-border bg-surface py-14 sm:py-20">
+    <div class="mx-auto max-w-[1152px] px-4 sm:px-6">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div
+          class="flex flex-col overflow-hidden rounded-xl border border-border bg-gradient-to-b from-white to-[#E8F0E4]"
+        >
+          <span class="block h-[3px] w-full bg-accent" aria-hidden="true" />
+          <div class="p-6 sm:p-8">
+            <SubHeadingTag class="font-heading text-2xl font-bold tracking-tight text-ink">
+              {t(lang, "about.vision.title")}
+            </SubHeadingTag>
+            <p class="mt-4 text-base leading-relaxed text-ink">
+              {t(lang, "about.vision.text")}
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="flex flex-col overflow-hidden rounded-xl border border-border bg-gradient-to-b from-white to-[#E8F0E4]"
+        >
+          <span class="block h-[3px] w-full bg-accent" aria-hidden="true" />
+          <div class="p-6 sm:p-8">
+            <SubHeadingTag class="font-heading text-2xl font-bold tracking-tight text-ink">
+              {t(lang, "about.mission.title")}
+            </SubHeadingTag>
+            <ul class="mt-4 space-y-3">
+              {
+                missionBullets.map((bullet) => (
+                  <li class="flex items-start gap-3 text-base leading-relaxed text-ink">
+                    <span class="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+                      <svg
+                        class="h-3.5 w-3.5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </span>
+                    <span>{bullet}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRINCIPAL'S MESSAGE -->
+  <section class="bg-background py-14 sm:py-20">
+    <div class="mx-auto max-w-[1152px] px-4 sm:px-6">
+      <SectionHeading
+        as={SubHeadingTag}
+        title={t(lang, "about.principal.title")}
+      />
+
+      <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+        {
+          principalImage && (
+            <div class="lg:col-span-4">
+              <Card padding="p-4 sm:p-5">
+                <Image
+                  src={principalImage}
+                  alt={t(lang, "about.principal.imageAlt")}
+                  width={480}
+                  height={520}
+                  loading="lazy"
+                  class="aspect-[4/5] w-full rounded-xl object-cover object-top"
+                />
+                <div class="mt-4 text-center">
+                  <p class="font-heading text-base font-bold text-primary">
+                    {t(lang, "about.principal.name")}
+                  </p>
+                  <p class="text-sm text-muted">
+                    {t(lang, "about.principal.qualification")}
+                  </p>
+                  <p class="text-sm font-medium text-ink">
+                    {t(lang, "about.principal.role")}
+                  </p>
+                </div>
+              </Card>
+            </div>
+          )
+        }
+
+        <div class:list={[principalImage ? "lg:col-span-8" : "lg:col-span-12"]}>
+          <Card padding="p-6 sm:p-8" class="bg-surface/40">
+            <p class="font-heading text-lg font-semibold text-primary">
+              {t(lang, "about.principal.salutation")}
+            </p>
+            <div class="mt-4 space-y-4 text-base leading-relaxed text-ink">
+              {principalParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+            <div class="mt-6 border-t border-border pt-5">
+              <p class="text-base font-medium text-muted">
+                {t(lang, "about.principal.closing")}
+              </p>
+              <p class="mt-2 font-heading text-lg font-bold text-primary">
+                {t(lang, "about.principal.name")}
+              </p>
+              <p class="text-sm font-medium text-muted">
+                {t(lang, "about.principal.qualification")}
+              </p>
+              <p class="text-sm font-semibold text-ink">
+                {t(lang, "about.principal.role")}
+              </p>
+              <p class="text-sm text-muted">{schoolInfo.name}</p>
+            </div>
+          </Card>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SCHOOL PROFILE BOX -->
+  <section class="border-y border-border bg-surface py-14 sm:py-20">
+    <div class="mx-auto max-w-[1152px] px-4 sm:px-6">
+      <SectionHeading
+        as={SubHeadingTag}
+        title={t(lang, "about.profile.title")}
+      />
+
+      <div class="mt-8">
+        <Card padding="p-0" class="overflow-hidden">
+          <dl class="divide-y divide-border">
+            {
+              profileRows.map((row) => (
+                <div class="grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-3 sm:gap-4 sm:px-6">
+                  <dt class="font-heading text-sm font-semibold text-primary sm:col-span-1 sm:text-base">
+                    {row.label}
+                  </dt>
+                  <dd class="text-base font-medium text-ink sm:col-span-2">
+                    {row.value}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. JOURNEY AND COMMITMENT -->
+  <section class="bg-gradient-to-br from-primary to-primary-dark py-14 text-white sm:py-16">
+    <div class="mx-auto max-w-[1152px] px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <SubHeadingTag class="font-heading text-2xl font-bold leading-snug text-white sm:text-3xl">
+          {t(lang, "about.journey.title")}
+        </SubHeadingTag>
+        <p class="mt-4 text-base leading-relaxed text-white/95">
+          {t(lang, "about.journey.text")}
+        </p>
+        <p class="mt-4 font-heading text-lg font-semibold text-accent">
+          {schoolInfo.tagline}
+        </p>
+        <div class="mt-6">
+          <Button href={admissionsPath} variant="accent">
+            {t(lang, "about.journey.admissionsBtn")}
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</PageShell>
